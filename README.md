@@ -1,11 +1,12 @@
 # ClinVar Raw DNA Scanner
 
-Exploratory scripts for matching a direct-to-consumer raw genotype file against NCBI ClinVar `variant_summary.txt.gz`.
+Exploratory scripts for matching a raw genotype file against NCBI ClinVar `variant_summary.txt.gz`.
 
-This project is intended for personal exploration and triage only. It is not a medical, diagnostic, or clinical genetic test. Raw direct-to-consumer genotype files can contain false positives and usually miss many clinically important variants.
+This project is intended for personal exploration and triage only. It is not a medical, diagnostic, or clinical genetic test. Raw genotype files can contain false positives and usually miss many clinically important variants.
 
 ## Included Scripts
 
+- `manual_variant_scan.py` scans a small hand-curated marker list. Users can edit the built-in starter marker list or pass their own CSV.
 - `scan_clinvar_risk.py` parses an AncestryDNA-style raw genotype file and ClinVar `variant_summary.txt.gz`, then writes:
   - `clinvar_risk_report.md`
   - `clinvar_risk_matches.csv`
@@ -69,6 +70,43 @@ python3 make_clinvar_html.py
 
 Then open `clinvar_risk_report.html` in a browser.
 
+## Run A Manual Marker Scan
+
+Use this for a smaller preliminary analysis where variants are added by hand.
+
+Run the built-in starter marker list:
+
+```bash
+python3 manual_variant_scan.py --input /path/to/AncestryDNA.txt
+```
+
+Write a CSV template that you can edit:
+
+```bash
+python3 manual_variant_scan.py --write-marker-template my_markers.csv
+```
+
+The marker CSV columns are:
+
+```text
+rsid,gene,variant,context,risk_alleles,source,url,note
+```
+
+For multiple risk alleles, separate them with `/`, `,`, `;`, or spaces:
+
+```text
+rs123456,GENE,p.Example,Example disease,A/G,ClinVar or paper URL,https://example.org,confirm clinically
+```
+
+Run with your edited marker CSV:
+
+```bash
+python3 manual_variant_scan.py \
+  --input /path/to/AncestryDNA.txt \
+  --markers my_markers.csv \
+  --output manual_variant_report.md
+```
+
 ## What The Scanner Filters For
 
 The scanner:
@@ -114,7 +152,7 @@ The `.gitignore` blocks common names for those files, but still check `git statu
 
 ## Medical Disclaimer
 
-Do not make medical decisions from these scripts or from direct-to-consumer raw DNA data. If a potentially important variant appears, confirm it through a clinical genetic test ordered by a qualified clinician or genetic counselor.
+Do not make medical decisions from these scripts or from raw DNA data. If a potentially important variant appears, confirm it through a clinical genetic test ordered by a qualified clinician or genetic counselor.
 
 Useful references:
 

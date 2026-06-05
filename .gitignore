@@ -33,4 +33,6 @@ variant_summary.txt
 clinvar_risk_matches.csv
 clinvar_risk_report.md
 clinvar_risk_report.html
+manual_variant_report.md
+manual_variant_matches.csv
 *.log

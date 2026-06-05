@@ -377,7 +377,7 @@ def write_report(
                 "## Pathogenic-Like SNV Alleles Observed",
                 "",
                 "These are the highest-priority raw-data leads because ClinVar labels them Pathogenic or Likely pathogenic. "
-                "They are still not confirmed medical findings; direct-to-consumer raw data can produce false positives, especially for rare pathogenic variants.",
+                "They are still not confirmed medical findings; raw genotype data can produce false positives, especially for rare pathogenic variants.",
                 "",
                 *markdown_table(observed_pathogenic, max_rows),
                 "",
@@ -460,7 +460,7 @@ def write_report(
             "",
             f"- [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/), data URL: `{CLINVAR_URL}`",
             "- [dbSNP](https://www.ncbi.nlm.nih.gov/snp/) for rsID and allele mapping context",
-            "- [MedlinePlus Genetics: direct-to-consumer genetic test results](https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcresults/)",
+            "- [MedlinePlus Genetics: raw genetic test results](https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcresults/)",
             "",
         ]
     )
