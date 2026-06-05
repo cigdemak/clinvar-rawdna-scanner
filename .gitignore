@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# macOS / editor noise
+.DS_Store
+*.swp
+
+# Raw genetic data - never commit
+AncestryDNA*.txt
+Ancestry*.txt
+23andMe*.txt
+*.vcf
+*.vcf.gz
+*.bcf
+*.bed
+*.bim
+*.fam
+*.ped
+*.map
+
+# Downloaded public reference data
+clinvar_variant_summary.txt.gz
+variant_summary.txt.gz
+variant_summary.txt
+
+# Generated outputs
+clinvar_risk_matches.csv
+clinvar_risk_report.md
+clinvar_risk_report.html
+*.log
